@@ -61,5 +61,6 @@ Postman
 The collection is stored in postman/assignment2.postman_collection.json.
 It includes API requests and five error cases.
 
-AI Usage
+AI Usage:
+
 AI was used only to briefly explain a few concepts when I needed clarification. I wrote all the code and completed all the work myself — from designing the API to implementing every endpoint. I followed the guidance, assembled the project, and verified that the API worked correctly using Postman.
