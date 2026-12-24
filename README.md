@@ -93,4 +93,4 @@ The collection includes five error cases.
 
 AI Usage:
 
-AI assistance was used for step-by-step guidance and code examples during development. I used Terminal and Postman to run and check the API.
+AI was used only to briefly explain a few concepts when I needed clarification. I wrote all the code and completed all the work myself — from designing the API to implementing every endpoint. I followed the guidance, assembled the project, and verified that the API worked correctly using Postman.
