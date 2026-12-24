@@ -1,0 +1,47 @@
+[
+  {
+    "id": "expense-001",
+    "description": "Groceries",
+    "amount": 12500,
+    "category": "Food",
+    "date": "2026-12-10",
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "expense-002",
+    "description": "Bus pass",
+    "amount": 3000,
+    "category": "Transport",
+    "date": "2026-12-11",
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": "expense-003",
+    "description": "Lunch",
+    "amount": 2800,
+    "category": "Food",
+    "date": "2026-12-12",
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "updatedAt": "2026-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "expense-004",
+    "description": "Notebook",
+    "amount": 1500,
+    "category": "Study",
+    "date": "2026-12-13",
+    "createdAt": "2026-12-13T09:00:00.000Z",
+    "updatedAt": "2026-12-13T09:00:00.000Z"
+  },
+  {
+    "id": "expense-005",
+    "description": "Taxi",
+    "amount": 4200,
+    "category": "Transport",
+    "date": "2026-12-14",
+    "createdAt": "2026-12-14T09:00:00.000Z",
+    "updatedAt": "2026-12-14T09:00:00.000Z"
+  }
+]
