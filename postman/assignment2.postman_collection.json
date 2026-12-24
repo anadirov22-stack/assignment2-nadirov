@@ -8,6 +8,15 @@
   },
   "item": [
     {
+      "name": "GET API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3000/"
+      },
+      "response": []
+    },
+    {
       "name": "GET All Expenses",
       "request": {
         "method": "GET",
@@ -78,7 +87,12 @@
       "name": "POST Create Expense",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"description\": \"Postman test\",\n  \"amount\": 1000,\n  \"category\": \"Test\",\n  \"date\": \"2026-12-20\"\n}",
@@ -101,13 +115,31 @@
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('expenseId', pm.response.json().data.id);",
+              "}"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "PUT Replace Expense",
       "request": {
         "method": "PUT",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"description\": \"Updated Postman test\",\n  \"amount\": 1500,\n  \"category\": \"Test\",\n  \"date\": \"2026-12-21\"\n}",
@@ -117,19 +149,7 @@
             }
           }
         },
-        "url": {
-          "raw": "http://localhost:3000/api/expenses/b6467bd3-8fc2-4ecb-afee-7385c703ac82",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "expenses",
-            "b6467bd3-8fc2-4ecb-afee-7385c703ac82"
-          ]
-        }
+        "url": "http://localhost:3000/api/expenses/{{expenseId}}"
       },
       "response": []
     },
@@ -137,7 +157,12 @@
       "name": "PATCH Update Expense",
       "request": {
         "method": "PATCH",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"category\": \"Food\"\n}",
@@ -147,19 +172,7 @@
             }
           }
         },
-        "url": {
-          "raw": "http://localhost:3000/api/expenses/b6467bd3-8fc2-4ecb-afee-7385c703ac82",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "expenses",
-            "b6467bd3-8fc2-4ecb-afee-7385c703ac82"
-          ]
-        }
+        "url": "http://localhost:3000/api/expenses/{{expenseId}}"
       },
       "response": []
     },
@@ -168,19 +181,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": {
-          "raw": "http://localhost:3000/api/expenses/b6467bd3-8fc2-4ecb-afee-7385c703ac82",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "3000",
-          "path": [
-            "api",
-            "expenses",
-            "b6467bd3-8fc2-4ecb-afee-7385c703ac82"
-          ]
-        }
+        "url": "http://localhost:3000/api/expenses/{{expenseId}}"
       },
       "response": []
     },
@@ -188,7 +189,12 @@
       "name": "ERROR Validation",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"description\": \"Bad amount\",\n  \"amount\": -5,\n  \"category\": \"Food\",\n  \"date\": \"2026-12-20\"\n}",
@@ -217,7 +223,12 @@
       "name": "ERROR Invalid JSON",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{bad json",
@@ -303,6 +314,13 @@
         }
       },
       "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "expenseId",
+      "value": "",
+      "type": "string"
     }
   ]
 }

@@ -7,19 +7,19 @@ function validateExpense(data, partial = false) {
 
   if (!partial || data.description !== undefined) {
     if (typeof data.description !== 'string' || data.description.trim() === '') {
-      errors.push('description must be a non-empty string');
+      errors.push('description is required and must be a non-empty string');
     }
   }
 
   if (!partial || data.amount !== undefined) {
-    if (typeof data.amount !== 'number' || data.amount <= 0) {
+    if (!Number.isFinite(data.amount) || data.amount <= 0) {
       errors.push('amount must be a number greater than 0');
     }
   }
 
   if (!partial || data.category !== undefined) {
     if (typeof data.category !== 'string' || data.category.trim() === '') {
-      errors.push('category must be a non-empty string');
+      errors.push('category is required and must be a non-empty string');
     }
   }
 
@@ -35,8 +35,8 @@ function validateExpense(data, partial = false) {
     }
   }
 
-  if (partial && Object.keys(data).length === 0) {
-    errors.push('at least one field is required');
+  if (partial && !['description', 'amount', 'category', 'date'].some(field => data[field] !== undefined)) {
+    errors.push('at least one supported field is required');
   }
 
   return errors;

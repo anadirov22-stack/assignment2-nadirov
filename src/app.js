@@ -4,6 +4,7 @@ const logger = require('./middleware/logger');
 const expensesRouter = require('./routes/expenses.routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+const methodNotAllowed = require('./middleware/methodNotAllowed');
 
 const app = express();
 
@@ -15,16 +16,21 @@ app.route('/')
   .get((req, res) => {
     res.json({
       message: 'Expenses API',
+      student: 'Ali Nadirov',
+      group: 'SE-2535',
       variant: 9,
-      resource: 'Expenses'
+      resource: 'Expenses',
+      endpoints: [
+        'GET /api/expenses',
+        'GET /api/expenses/:id',
+        'POST /api/expenses',
+        'PUT /api/expenses/:id',
+        'PATCH /api/expenses/:id',
+        'DELETE /api/expenses/:id'
+      ]
     });
   })
-  .all((req, res) => {
-    res.set('Allow', 'GET');
-    res.status(405).json({
-      error: { status: 405, message: 'Method not allowed' }
-    });
-  });
+  .all(methodNotAllowed('GET, HEAD'));
 
 app.use('/api/expenses', expensesRouter);
 

@@ -25,7 +25,7 @@ function allowedFields(body) {
 async function findAll(category) {
   const expenses = await readAll();
 
-  if (!category) return expenses;
+  if (typeof category !== 'string' || !category) return expenses;
 
   return expenses.filter(
     expense => expense.category.toLowerCase() === category.toLowerCase()
